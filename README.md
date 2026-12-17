@@ -4,14 +4,14 @@ Execute JavaScript files and convert their output into professional PDF or DOCX 
 
 ## Features
 
-- Execute `.js` files in a secure sandboxed environment
+- Execute `.js` files isolated in a child process (Node permission model + empty `vm` context)
 - Capture `console.log()`, return values, and generated HTML
 - Convert to **PDF** (via Puppeteer or PDFKit) or **DOCX** (via docx library)
 - HTML rendering preserves headings, tables, images, lists, and CSS styling
 - Markdown-style headings (`#`, `##`) and pipe tables are converted to formatted elements
 - Large document support (100+ pages)
 - Cross-platform: Windows, Linux, macOS
-- Security sandbox prevents filesystem/network access
+- The script cannot read or write files, spawn processes or use workers. HTML is rendered by Chromium with JavaScript and network disabled
 
 ## Installation
 
@@ -96,3 +96,9 @@ npm test
 ## License
 
 MIT
+
+## Security model
+
+Scripts run in a child process started with `node --permission` (read access only to the script itself, no file writes, no child processes, no workers) and inside an empty `vm` context with `eval`/`new Function` disabled. `console` and the result are built *inside* that context and leave it only as a JSON string, so no host object is reachable from the script. A 30 s timeout and a 256 MB heap limit apply. The static filter in `src/security/sandbox.js` is only an early warning, not the isolation.
+
+Limits: Node's permission model cannot restrict network access yet. If you convert scripts from untrusted sources, run the tool inside a container without network. The Chromium sandbox stays enabled; set `JS_TO_DOC_NO_SANDBOX=1` only when running as root (e.g. in Docker). Requires Node 22.13 or later. `vm2` was removed (discontinued, with known sandbox escapes).

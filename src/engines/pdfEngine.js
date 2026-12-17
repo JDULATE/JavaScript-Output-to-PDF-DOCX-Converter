@@ -22,11 +22,20 @@ class PdfEngine {
     const puppeteer = require('puppeteer');
     const browser = await puppeteer.launch({
       headless: 'new',
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+      // El sandbox de Chromium queda activo; solo se desactiva si se pide (p. ej. root en Docker).
+      args: process.env.JS_TO_DOC_NO_SANDBOX === '1' ? ['--no-sandbox', '--disable-setuid-sandbox'] : [],
     });
 
     try {
       const page = await browser.newPage();
+      // El HTML proviene de un script no confiable: sin JavaScript y sin peticiones de red.
+      await page.setJavaScriptEnabled(false);
+      await page.setRequestInterception(true);
+      page.on('request', (req) => {
+        const url = req.url();
+        if (url.startsWith('data:') || url === 'about:blank') req.continue();
+        else req.abort();
+      });
       await page.setContent(this.output.html, {
         waitUntil: 'networkidle0',
         timeout: 60000,

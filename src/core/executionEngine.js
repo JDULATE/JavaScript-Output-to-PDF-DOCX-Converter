@@ -1,17 +1,22 @@
-const { VM } = require('vm2');
-const { createSandbox } = require('../security/sandbox');
+const { spawn } = require('node:child_process');
+const path = require('node:path');
 const logger = require('../utils/logger');
 
-class ExecutionEngine {
-  constructor() {
-    this.sandbox = createSandbox();
-  }
+const RUNNER = path.join(__dirname, '..', 'security', 'runner.js');
+const TIMEOUT_MS = 30000;
+const MAX_OUTPUT_BYTES = 10 * 1024 * 1024;
 
+class ExecutionEngine {
+  /**
+   * Ejecuta el script en un proceso hijo con el modelo de permisos de Node
+   * (--permission): sin escritura en disco, sin procesos hijos ni workers, con
+   * lectura solo del script. Dentro corre en un contexto `vm` vacío.
+   * Nota: el permiso de red de Node aún no es restringible; para scripts de
+   * origen no confiable ejecute además la herramienta en un contenedor sin red.
+   */
   async execute(filePath) {
     logger.info(`Executing JavaScript file: ${filePath}`);
-
-    const fs = require('fs');
-    const scriptContent = fs.readFileSync(filePath, 'utf-8');
+    const script = path.resolve(filePath);
 
     const capturedOutput = {
       consoleOutput: [],
@@ -21,55 +26,73 @@ class ExecutionEngine {
       html: null,
     };
 
-    this.sandbox.console = {
-      log: (...args) => {
-        const formatted = args.map(a => {
-          if (typeof a === 'object' && a !== null) {
-            try { return JSON.stringify(a, null, 2); } catch { return String(a); }
-          }
-          return String(a);
-        }).join(' ');
-        capturedOutput.consoleOutput.push(formatted);
-        logger.debug(`console.log: ${formatted.substring(0, 200)}`);
-      },
-      warn: (...args) => {
-        capturedOutput.consoleOutput.push('[WARN] ' + args.map(String).join(' '));
-      },
-      error: (...args) => {
-        capturedOutput.consoleOutput.push('[ERROR] ' + args.map(String).join(' '));
-      },
-      info: (...args) => {
-        capturedOutput.consoleOutput.push('[INFO] ' + args.map(String).join(' '));
-      },
-      table: (data) => {
-        capturedOutput.consoleOutput.push(JSON.stringify(data, null, 2));
-      },
-    };
-
-    const vm = new VM({
-      timeout: 30000,
-      sandbox: this.sandbox,
-      eval: false,
-      wasm: false,
-    });
-
-    const wrappedContent = `(function() { ${scriptContent} })()`;
-
     try {
-      const result = vm.run(wrappedContent);
-      capturedOutput.returnValue = result;
-      this.buildOutput(capturedOutput);
-      logger.info('Execution completed successfully');
-      return capturedOutput;
+      const raw = await this.runChild(script);
+      const parsed = JSON.parse(raw);
+      capturedOutput.consoleOutput = parsed.consoleOutput || [];
+      capturedOutput.returnValue = parsed.returnValue;
+      capturedOutput.error = parsed.error;
+      if (parsed.error) logger.error(`Execution error: ${parsed.error.message}`);
+      else logger.info('Execution completed successfully');
     } catch (err) {
-      capturedOutput.error = {
-        message: err.message,
-        stack: err.stack,
-      };
-      this.buildOutput(capturedOutput);
+      capturedOutput.error = { message: err.message, stack: err.stack };
       logger.error(`Execution error: ${err.message}`);
-      return capturedOutput;
     }
+
+    this.buildOutput(capturedOutput);
+    return capturedOutput;
+  }
+
+  runChild(script) {
+    return new Promise((resolve, reject) => {
+      const child = spawn(
+        process.execPath,
+        [
+          '--permission',
+          `--allow-fs-read=${RUNNER}`,
+          `--allow-fs-read=${script}`,
+          '--max-old-space-size=256',
+          RUNNER,
+          script,
+          String(TIMEOUT_MS - 2000),
+        ],
+        { env: {}, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }
+      );
+
+      let stdout = '';
+      let stderr = '';
+      let size = 0;
+      let settled = false;
+      const finish = (fn, value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fn(value);
+      };
+      const timer = setTimeout(() => {
+        child.kill('SIGKILL');
+        finish(reject, new Error('Script timed out (30s limit)'));
+      }, TIMEOUT_MS);
+
+      child.stdout.on('data', (chunk) => {
+        size += chunk.length;
+        if (size > MAX_OUTPUT_BYTES) {
+          child.kill('SIGKILL');
+          finish(reject, new Error('Script output exceeds the 10 MB limit'));
+          return;
+        }
+        stdout += chunk;
+      });
+      child.stderr.on('data', (chunk) => { stderr += chunk; });
+      child.on('error', (err) => finish(reject, err));
+      child.on('close', (code) => {
+        if (code !== 0 || !stdout) {
+          finish(reject, new Error(`Sandbox process failed (exit ${code}): ${stderr.trim().split('\n')[0] || 'no output'}`));
+        } else {
+          finish(resolve, stdout);
+        }
+      });
+    });
   }
 
   buildOutput(capturedOutput) {
@@ -79,10 +102,7 @@ class ExecutionEngine {
     if (consoleText) parts.push(consoleText);
 
     if (capturedOutput.returnValue !== undefined && capturedOutput.returnValue !== null) {
-      const str = typeof capturedOutput.returnValue === 'object'
-        ? JSON.stringify(capturedOutput.returnValue, null, 2)
-        : String(capturedOutput.returnValue);
-      parts.push(str);
+      parts.push(String(capturedOutput.returnValue));
     }
 
     capturedOutput.output = parts.join('\n\n');
