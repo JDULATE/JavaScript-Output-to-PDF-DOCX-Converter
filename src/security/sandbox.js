@@ -1,60 +1,9 @@
 const logger = require('../utils/logger');
 
-function createSandbox() {
-  return {
-    console: undefined,
-
-    require: null,
-
-    process: undefined,
-
-    global: undefined,
-
-    setTimeout: (fn, ms) => {
-      if (ms > 30000) {
-        throw new Error('Timeout exceeds maximum allowed (30s)');
-      }
-      return setTimeout(fn, ms);
-    },
-
-    setInterval: () => {
-      throw new Error('setInterval is not allowed in sandbox');
-    },
-
-    setImmediate: (fn) => setImmediate(fn),
-
-    clearTimeout: (id) => clearTimeout(id),
-    clearInterval: (id) => clearInterval(id),
-    clearImmediate: (id) => clearImmediate(id),
-
-    Math,
-    Date,
-    JSON,
-    String,
-    Number,
-    Boolean,
-    Array,
-    Object,
-    Map,
-    Set,
-    RegExp,
-    Error,
-    Promise,
-
-    parseInt,
-    parseFloat,
-    isNaN,
-    isFinite,
-    encodeURI,
-    encodeURIComponent,
-    decodeURI,
-    decodeURIComponent,
-
-    Buffer: undefined,
-    URL: undefined,
-  };
-}
-
+/**
+ * Validación estática previa (filtro rápido, NO es el aislamiento real).
+ * El aislamiento lo da el proceso hijo con `node --permission` (ver executionEngine.js).
+ */
 class SandboxValidator {
   static validateScript(scriptContent) {
     const forbiddenPatterns = [
@@ -81,4 +30,4 @@ class SandboxValidator {
   }
 }
 
-module.exports = { createSandbox, SandboxValidator };
+module.exports = { SandboxValidator };

@@ -1,0 +1,110 @@
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-0CiApA\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Selecting file: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"File validated: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Selecting file: D:\\conversor-js-pdf-docx\\testfiles\\notjs.txt","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Selecting file: /nonexistent/foo.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Selecting file: ","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Selecting file: null","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"warn","message":"FormatDetector received empty output","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"warn","message":"FormatDetector received empty output","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-Z5XmJf\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"error","message":"Execution error: Code generation from strings disallowed for this context","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\htmlReport.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-YYkLDd\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\largeDocument.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"error","message":"Execution error: Code generation from strings disallowed for this context","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-rHrfli\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\testfiles\\error.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"error","message":"Execution error: Code generation from strings disallowed for this context","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-S03kAo\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"error","message":"Execution error: Test error","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Generating PDF document","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"PDF generated: D:\\conversor-js-pdf-docx\\tests\\test_outputs\\plain.pdf","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"Generating DOCX document","service":"js-to-doc","timestamp":"2026-12-17 11:16:51"}
+{"level":"info","message":"DOCX generated: D:\\conversor-js-pdf-docx\\tests\\test_outputs\\plain.docx","service":"js-to-doc","timestamp":"2026-12-17 11:16:52"}
+{"level":"error","message":"Execution error: Script execution timed out after 28000ms","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-ohmcwh\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-5WMXo2\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"warn","message":"Security violation: require() is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"warn","message":"Security violation: eval() is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"warn","message":"Security violation: ESM import is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"warn","message":"Security violation: fetch() is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"warn","message":"Security violation: process access is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"warn","message":"Security violation: require() is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:17:19"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-nbow71\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Selecting file: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"File validated: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Selecting file: D:\\conversor-js-pdf-docx\\testfiles\\notjs.txt","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Selecting file: /nonexistent/foo.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Selecting file: ","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Selecting file: null","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"warn","message":"FormatDetector received empty output","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"warn","message":"FormatDetector received empty output","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-p6VXRl\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"error","message":"Execution error: Code generation from strings disallowed for this context","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\htmlReport.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-3dZRwM\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\largeDocument.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"error","message":"Execution error: Code generation from strings disallowed for this context","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-bDSGgI\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\testfiles\\error.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"error","message":"Execution error: Code generation from strings disallowed for this context","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-bKCxJy\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"error","message":"Execution error: Test error","service":"js-to-doc","timestamp":"2026-12-17 11:17:40"}
+{"level":"info","message":"Generating PDF document","service":"js-to-doc","timestamp":"2026-12-17 11:17:41"}
+{"level":"info","message":"PDF generated: D:\\conversor-js-pdf-docx\\tests\\test_outputs\\plain.pdf","service":"js-to-doc","timestamp":"2026-12-17 11:17:41"}
+{"level":"info","message":"Generating DOCX document","service":"js-to-doc","timestamp":"2026-12-17 11:17:41"}
+{"level":"info","message":"DOCX generated: D:\\conversor-js-pdf-docx\\tests\\test_outputs\\plain.docx","service":"js-to-doc","timestamp":"2026-12-17 11:17:41"}
+{"level":"error","message":"Execution error: Script execution timed out after 28000ms","service":"js-to-doc","timestamp":"2026-12-17 11:18:08"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-IQcqmM\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:18:08"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:18:08"}
+{"level":"info","message":"Executing JavaScript file: C:\\Users\\ulate\\AppData\\Local\\Temp\\js-to-doc-4l0KKH\\case.js","service":"js-to-doc","timestamp":"2026-12-17 11:18:08"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:18:08"}
+{"level":"warn","message":"Security violation: require() is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:18:08"}
+{"level":"warn","message":"Security violation: eval() is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"warn","message":"Security violation: ESM import is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"warn","message":"Security violation: fetch() is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"warn","message":"Security violation: process access is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"warn","message":"Security violation: require() is forbidden","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"=== js-to-doc conversion started ===","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Selecting file: examples/htmlReport.js","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"File validated: D:\\conversor-js-pdf-docx\\examples\\htmlReport.js","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Running security validation...","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Executing script...","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\htmlReport.js","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Detected format: mixed","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Created output directory: C:\\Users\\ulate\\AppData\\Local\\Temp\\o","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Generating PDF document...","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Generating PDF document","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"Using Puppeteer for HTML-to-PDF rendering","service":"js-to-doc","timestamp":"2026-12-17 11:18:09"}
+{"level":"info","message":"PDF generated: C:\\Users\\ulate\\AppData\\Local\\Temp\\o\\htmlReport_output.pdf","service":"js-to-doc","timestamp":"2026-12-17 11:18:11"}
+{"level":"info","message":"=== Conversion completed in 2.27s: C:\\Users\\ulate\\AppData\\Local\\Temp\\o\\htmlReport_output.pdf ===","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"=== js-to-doc conversion started ===","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"Selecting file: examples/report.js","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"File validated: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"Running security validation...","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"Executing script...","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"Executing JavaScript file: D:\\conversor-js-pdf-docx\\examples\\report.js","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"Execution completed successfully","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"Detected format: plain","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"Generating DOCX document...","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"Generating DOCX document","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"DOCX generated: C:\\Users\\ulate\\AppData\\Local\\Temp\\o\\report_output.docx","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
+{"level":"info","message":"=== Conversion completed in 0.10s: C:\\Users\\ulate\\AppData\\Local\\Temp\\o\\report_output.docx ===","service":"js-to-doc","timestamp":"2026-12-17 11:18:12"}
